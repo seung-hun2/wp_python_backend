@@ -24,7 +24,8 @@ async def run_tool_agent(
             await session.initialize()
             all_tools = await load_mcp_tools(session)
 
-    tools = [t for t in all_tools if t.name in tool_names]
-    agent = create_react_agent(get_llm(), tools, prompt=system_prompt)
-    result = await agent.ainvoke({"messages": state["messages"]})
+            tools = [t for t in all_tools if t.name in tool_names]
+            agent = create_react_agent(get_llm(), tools, prompt=system_prompt)
+            result = await agent.ainvoke({"messages": state["messages"]})
+
     return {"answer": result["messages"][-1].content}
